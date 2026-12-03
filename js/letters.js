@@ -55,6 +55,7 @@ const monthlyLetters = [
     },
     {
         month: 6,
+        standaloneUrl: 'https://ioliverv.github.io/6Month-A-O/',
         paragraphs: [
             '<span class="first-letter">M</span>edio año merece una carta especial…',
             '…y por eso mismo no la vas a encontrar aquí antes de tiempo 😏',
