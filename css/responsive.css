@@ -79,6 +79,7 @@
 
     .months-grid {
         grid-template-columns: repeat(3, 1fr);
+        gap: 50px 22px;
     }
 }
 
@@ -94,7 +95,7 @@
         min-height: 100%;
         justify-content: center;
         gap: 24px;
-        padding: 4vh 16px;
+        padding: 3vh 16px 96px;
     }
 
     .entrance-title {
@@ -122,11 +123,11 @@
         letter-spacing: 4px;
     }
 
-    /* Signature: larger, more opaque */
+    /* Signature: cleanly between charms and title */
     .watermark-top-behind-badge {
-        font-size: 2.8rem;
-        top: 90px;
-        opacity: 0.3;
+        font-size: 2.1rem;
+        top: auto;
+        margin: -6px 0 -4px;
     }
 
     .entrance-divider {
@@ -273,7 +274,7 @@
 
     .months-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        gap: 44px 18px;
     }
 
     .month-card {
@@ -335,8 +336,14 @@
     }
 
     .scene-months {
-        padding: 25px 14px;
+        padding: 46px 20px 25px;
         overflow-x: hidden;
+    }
+
+    .scene-months .watermark-initials {
+        font-size: 1.35rem;
+        top: 12px;
+        opacity: 0.24;
     }
 }
 
@@ -353,7 +360,7 @@
         min-height: 100%;
         justify-content: center;
         gap: 26px;
-        padding: 4vh 20px;
+        padding: 4vh 20px 118px;
     }
 
     .entrance-title {
@@ -367,30 +374,31 @@
     }
 
     .month-badge {
-        width: 190px;
-        height: 190px;
-        margin-bottom: 0;
+        width: 142px;
+        height: 142px;
+        flex-shrink: 0;
+        margin-bottom: 18px;
     }
 
     .badge-number {
-        font-size: 4.9rem;
+        font-size: 3.8rem;
     }
 
     .badge-label {
-        font-size: 1.2rem;
-        letter-spacing: 8px;
+        font-size: 1rem;
+        letter-spacing: 6px;
     }
 
-    /* Signature: lower and larger than on desktop */
+    /* Signature: cleanly between charms and title */
     .watermark-top-behind-badge {
-        top: 132px;
-        font-size: 5.6rem;
-        opacity: 0.2;
+        top: auto;
+        font-size: 3.4rem;
+        margin: -4px 0 -4px;
     }
 
     /* Necklace: desktop sizing reads tiny here */
     .necklace-container--entrance .necklace-cord-svg {
-        height: 22px;
+        height: 36px;
     }
 
     .necklace-container--entrance .necklace-charms {
@@ -503,7 +511,7 @@
 
     .months-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
+        gap: 50px 24px;
     }
 
     .month-card {
@@ -713,7 +721,7 @@
 @media (orientation: landscape) and (pointer: coarse) and (min-width: 900px) and (max-width: 1450px) and (min-height: 500px) {
     .entrance-content {
         justify-content: space-evenly;
-        padding: 4vh 30px;
+        padding: 3vh 30px 112px;
     }
 
     .entrance-title {
@@ -826,7 +834,7 @@
     }
 
     .months-grid {
-        gap: 24px;
+        gap: 50px 24px;
     }
 
     .month-card {
@@ -1050,7 +1058,16 @@
         min-height: 100%;
         justify-content: center;
         gap: 6px;
-        padding: 10px 20px;
+        padding: 8px 20px 86px;
+    }
+
+    .scene-entrance .flower-bloom {
+        width: calc(var(--gf-bloom-size, 36px) * 0.74);
+        height: calc(var(--gf-bloom-size, 36px) * 0.74);
+    }
+
+    .scene-entrance .flower-stem {
+        height: calc(var(--gf-stem-h, 28px) * 0.65);
     }
 
     .entrance-title {
@@ -1087,33 +1104,37 @@
         margin-bottom: 0;
     }
 
-    /* Keep the necklace minimal at this height */
+    /* Keep the necklace ribbon and clasps locked together at compact height */
     .necklace-container--entrance {
         margin: 0;
     }
 
     .necklace-container--entrance .necklace-cord-svg {
-        height: 10px;
+        height: 30px;
     }
 
     .necklace-container--entrance .necklace-charms {
-        min-height: 30px;
-        margin-top: -2px;
+        min-height: 40px;
+        margin-top: -16px;
     }
 
     .necklace-container--entrance .charm-icon {
-        width: 19px;
-        height: 19px;
+        width: 24px;
+        height: 24px;
     }
 
-    .necklace-container--entrance .charm-svg--cat {
-        width: 15px;
-        height: 15px;
+    .necklace-container--entrance .charm-svg--cat,
+    .necklace-container--entrance .charm-svg--vip,
+    .necklace-container--entrance .charm-svg--pumpkin,
+    .necklace-container--entrance .charm-svg--star,
+    .necklace-container--entrance .charm-svg--spidey {
+        width: 18px;
+        height: 18px;
     }
 
     .necklace-container--entrance .charm-svg--ring {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
     }
 
     .necklace-container--entrance .charm-label {
@@ -1121,7 +1142,9 @@
     }
 
     .watermark-top-behind-badge {
-        font-size: 2.4rem;
+        font-size: 1.55rem;
+        top: auto;
+        margin: 0;
     }
 
     .date-stamp {
@@ -1203,7 +1226,7 @@
 
     .months-grid {
         grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
+        gap: 48px 20px;
     }
 
     .month-card {

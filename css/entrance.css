@@ -3,7 +3,7 @@
 .entrance-content {
     position: relative;
     text-align: center;
-    padding: 8px 30px;
+    padding: 12px 30px 108px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -11,14 +11,19 @@
     height: 100%;
 }
 
-/* Signature behind the month badge */
+/* Couple signature placed cleanly below the charms and right above the title */
 .watermark-top-behind-badge {
-    top: 65px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: -1;
-    opacity: 0.16;
-    font-size: clamp(3.4rem, 8.4vw, 5.2rem);
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    z-index: 2;
+    color: rgba(160, 128, 96, 0.54);
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 0.22s forwards;
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    line-height: 1.08;
+    margin: 2px 0 2px;
     white-space: nowrap;
 }
 
@@ -30,10 +35,11 @@
     justify-content: center;
     width: 78px;
     height: 78px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 2px solid var(--tan);
     background: rgba(201, 169, 110, 0.05);
-    margin-bottom: 8px;
+    margin-bottom: 26px;
     animation: badge-pulse 3s ease-in-out infinite;
     position: relative;
 }
@@ -196,6 +202,17 @@
 }
 
 .entrance-countdown .countdown-container {
+    width: fit-content;
+    max-width: 100%;
+    padding: 12px clamp(12px, 2.2vw, 24px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.48), rgba(245, 240, 235, 0.24));
+    box-shadow: 0 8px 26px rgba(139, 115, 85, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    margin-left: auto;
+    margin-right: auto;
     animation: none;
     opacity: 1;
 }
@@ -211,6 +228,7 @@
 
 /* ─── Date gate ─── */
 .date-unlock {
+    position: relative;
     opacity: 0;
     animation: fadeInUp 1.5s ease 1.3s forwards;
     text-align: center;
@@ -225,37 +243,76 @@
     letter-spacing: 1px;
 }
 
+.date-input-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-input-ornament {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.6rem;
+    color: var(--tan);
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.date-input-ornament--l { left: 15px; }
+.date-input-ornament--r { right: 15px; }
+
+.date-input-wrap:focus-within .date-input-ornament {
+    opacity: 0.9;
+}
+
 .date-input {
-    width: 190px;
-    padding: 9px 18px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 400;
-    letter-spacing: 3px;
+    width: 224px;
+    padding: 10px 30px;
+    font-family: 'Playfair Display', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 3.5px;
     text-align: center;
     color: var(--brown);
-    background: rgba(201, 169, 110, 0.06);
-    border: 1px solid rgba(201, 169, 110, 0.35);
-    border-radius: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(245, 240, 235, 0.3));
+    border: 1px solid rgba(201, 169, 110, 0.52);
+    border-radius: 999px;
+    box-shadow:
+        0 6px 20px rgba(139, 115, 85, 0.1),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     outline: none;
-    transition: all 0.4s ease;
+    transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
 }
 
 .date-input::placeholder {
-    color: rgba(160, 128, 96, 0.4);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+    color: rgba(160, 128, 96, 0.56);
     letter-spacing: 3px;
 }
 
 .date-input:focus {
-    border-color: var(--tan);
-    background: rgba(201, 169, 110, 0.1);
-    box-shadow: 0 0 20px rgba(201, 169, 110, 0.1);
+    border-color: rgba(201, 169, 110, 0.85);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(245, 240, 235, 0.42));
+    box-shadow:
+        0 8px 24px rgba(139, 115, 85, 0.14),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.55);
 }
 
 .date-input.success {
     border-color: var(--tan);
-    background: rgba(201, 169, 110, 0.15);
-    box-shadow: 0 0 30px rgba(201, 169, 110, 0.2);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(245, 240, 235, 0.48));
+    box-shadow:
+        0 8px 26px rgba(201, 169, 110, 0.2),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.65);
 }
 
 .date-input.error {
@@ -264,12 +321,18 @@
 }
 
 .date-error {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 5px);
+    transform: translateX(-50%);
+    white-space: nowrap;
     font-family: 'Cormorant Garamond', serif;
     font-size: 0.95rem;
     font-style: italic;
     color: var(--red-light);
-    margin-top: 12px;
+    margin-top: 0;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.5s ease;
 }
 
@@ -285,21 +348,25 @@
 }
 
 .necklace-container--entrance .necklace-cord-svg {
-    height: 14px;
+    height: 30px;
 }
 
 .necklace-container--entrance .necklace-charms {
-    min-height: 42px;
-    margin-top: -2px;
+    min-height: 48px;
+    margin-top: -14px;
 }
 
 .necklace-container--entrance .charm-icon {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
 }
 
-.necklace-container--entrance .charm-svg--cat { width: 19px; height: 19px; }
-.necklace-container--entrance .charm-svg--ring { width: 17px; height: 17px; }
+.necklace-container--entrance .charm-svg--cat { width: 21px; height: 21px; }
+.necklace-container--entrance .charm-svg--ring { width: 19px; height: 19px; }
+.necklace-container--entrance .charm-svg--vip { width: 21px; height: 21px; }
+.necklace-container--entrance .charm-svg--pumpkin { width: 21px; height: 21px; }
+.necklace-container--entrance .charm-svg--star { width: 21px; height: 21px; }
+.necklace-container--entrance .charm-svg--spidey { width: 21px; height: 21px; }
 
 .necklace-container--entrance .charm-label {
     font-size: 0.34rem;
@@ -327,5 +394,49 @@
 
     80% {
         transform: translateX(5px);
+    }
+}
+
+/* Keep clean breathing gap between #date-input and bottom flowers on laptop heights */
+@media (max-height: 720px) and (min-height: 501px) {
+    .entrance-content {
+        padding: 8px 30px 100px;
+    }
+
+    .month-badge {
+        width: 66px;
+        height: 66px;
+        margin-bottom: 22px;
+    }
+
+    .watermark-top-behind-badge {
+        font-size: clamp(1.65rem, 3.3vw, 2.25rem);
+        margin: 0 0 2px;
+    }
+
+    .badge-number {
+        font-size: 2.1rem;
+    }
+
+    .entrance-title {
+        font-size: 2.55rem;
+        margin-bottom: 2px;
+    }
+
+    .entrance-divider {
+        margin-bottom: 6px;
+    }
+
+    .entrance-countdown {
+        margin-bottom: 6px;
+    }
+
+    .flower-bloom {
+        width: calc(var(--gf-bloom-size, 36px) * 0.86);
+        height: calc(var(--gf-bloom-size, 36px) * 0.86);
+    }
+
+    .flower-stem {
+        height: calc(var(--gf-stem-h, 28px) * 0.78);
     }
 }

@@ -20,15 +20,15 @@
 
     <!-- Styles (order: base → layout → effects → scenes → responsive) -->
     <!-- Bump ?v= whenever files change so browsers drop their cached copies -->
-    <link rel="stylesheet" href="css/base.css?v=8">
+    <link rel="stylesheet" href="css/base.css?v=9">
     <link rel="stylesheet" href="css/layout.css?v=6">
     <link rel="stylesheet" href="css/effects.css?v=4">
-    <link rel="stylesheet" href="css/entrance.css?v=6">
-    <link rel="stylesheet" href="css/months.css?v=16">
-    <link rel="stylesheet" href="css/monthly-decorations.css?v=14">
-    <link rel="stylesheet" href="css/letter.css?v=8">
-    <link rel="stylesheet" href="css/final.css?v=4">
-    <link rel="stylesheet" href="css/responsive.css?v=14">
+    <link rel="stylesheet" href="css/entrance.css?v=17">
+    <link rel="stylesheet" href="css/months.css?v=26">
+    <link rel="stylesheet" href="css/monthly-decorations.css?v=20">
+    <link rel="stylesheet" href="css/letter.css?v=9">
+    <link rel="stylesheet" href="css/final.css?v=5">
+    <link rel="stylesheet" href="css/responsive.css?v=23">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
@@ -57,7 +57,6 @@
         <div class="watermark watermark-initials watermark-top-left">A & O</div>
         <div class="entrance-content">
             <div class="month-badge">
-                <div class="watermark watermark-full watermark-top-behind-badge">Anahí & Oliver</div>
                 <span class="badge-number">1</span>
                 <span class="badge-label">MES</span>
             </div>
@@ -65,6 +64,7 @@
             <!-- Necklace charms (populated by JS) -->
             <div id="necklace-container-entrance" class="necklace-container necklace-container--entrance"></div>
 
+            <div class="watermark watermark-full watermark-top-behind-badge">Anahí & Oliver</div>
             <h1 class="entrance-title">Nuestro primer mes juntos</h1>
             <p class="entrance-subtitle">Otro mes juntos 🤍</p>
             <div class="entrance-divider">❦ ════ •⊰ 🤍 ⊱• ════ ❦</div>
@@ -97,8 +97,12 @@
             <!-- Date Input to unlock -->
             <div class="date-unlock">
                 <p class="date-unlock-label">¿Cuándo empezó nuestra historia?</p>
-                <input type="text" id="date-input" class="date-input" placeholder="DD/MM/AAAA" maxlength="10"
-                    autocomplete="off">
+                <div class="date-input-wrap">
+                    <span class="date-input-ornament date-input-ornament--l" aria-hidden="true">✦</span>
+                    <input type="text" id="date-input" class="date-input" placeholder="DD/MM/AAAA" maxlength="10"
+                        autocomplete="off">
+                    <span class="date-input-ornament date-input-ornament--r" aria-hidden="true">✦</span>
+                </div>
                 <p class="date-error" id="date-error">Esa no es la fecha... intenta de nuevo 💔</p>
             </div>
         </div>
@@ -230,15 +234,15 @@
 
     <!-- Scripts (load order matters: data → DOM → utils → features → init) -->
     <!-- Bump ?v= whenever files change so browsers drop their cached copies -->
-    <script src="js/config.js?v=7"></script>
+    <script src="js/config.js?v=8"></script>
     <script src="js/letters.js?v=9"></script>
     <script src="js/dom.js?v=4"></script>
     <script src="js/effects.js?v=4"></script>
     <script src="js/scenes.js?v=4"></script>
     <script src="js/countdown.js?v=6"></script>
     <script src="js/letter.js?v=7"></script>
-    <script src="js/months.js?v=13"></script>
-    <script src="js/monthly-decorations.js?v=23"></script>
+    <script src="js/months.js?v=17"></script>
+    <script src="js/monthly-decorations.js?v=49"></script>
     <script src="js/date-gate.js?v=4"></script>
     <script src="js/main.js?v=5"></script>
 </body>

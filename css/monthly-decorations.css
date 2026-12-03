@@ -12,7 +12,8 @@
     height: 130px;
     pointer-events: none;
     z-index: 3;
-    overflow: hidden;
+    overflow: visible;
+    clip-path: inset(-120px 0 0 0);
     /* Spacing between flowers; tightened on narrow screens */
     --gf-pitch: 52px;
 }
@@ -107,8 +108,66 @@
     box-shadow: 0 0 8px #ef9c3955;
     z-index: 2;
 }
-.garden-flower--marigold .flower-center-dot {
+.garden-flower--marigold .flower-center-dot,
+.garden-flower--poinsettia .flower-center-dot {
     display: none;
+}
+
+/* Red Christmas poinsettia (Nochebuena) — layered pointed crimson bracts + golden berry cluster */
+.garden-flower--poinsettia .flower-bloom {
+    filter:
+        drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22))
+        drop-shadow(0 0 11px rgba(220, 28, 48, 0.36));
+}
+
+.flower-petal--poinsettia {
+    width: 36%;
+    height: 56%;
+    top: -6%;
+    left: 32%;
+    border-radius: 0;
+    clip-path: polygon(50% 0%, 84% 46%, 66% 92%, 50% 100%, 34% 92%, 16% 46%);
+    background: radial-gradient(ellipse at 50% 28%, #ff4d5e 0%, #c81424 58%, #7a0511 100%);
+    opacity: 0.96;
+    box-shadow: inset 0 -2px 5px rgba(45, 0, 8, 0.28);
+}
+
+.flower-petal--poinsettia-inner {
+    width: 28%;
+    height: 42%;
+    top: 8%;
+    left: 36%;
+    z-index: 2;
+    border-radius: 0;
+    clip-path: polygon(50% 0%, 82% 45%, 64% 92%, 50% 100%, 36% 92%, 18% 45%);
+    background: radial-gradient(ellipse at 50% 25%, #ff6b7a 0%, #dc192a 64%, #8f0816 100%);
+    opacity: 0.96;
+}
+
+.flower-poinsettia-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    height: 34%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    filter: drop-shadow(0 0 4px rgba(255, 224, 102, 0.72));
+}
+
+.flower-poinsettia-center svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.garden-flower--poinsettia .flower-stem {
+    background: linear-gradient(to bottom, #2f7540, #164022);
+}
+
+.garden-flower--poinsettia .flower-leaf-l,
+.garden-flower--poinsettia .flower-leaf-r {
+    background: linear-gradient(135deg, #3c8c4f, #1a4e28);
 }
 .flower-skull-center,
 .flower-pumpkin-center {
@@ -404,10 +463,13 @@
 }
 
 .necklace-cord-svg {
-    width: 88%;
-    height: 24px;
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    height: 36px;
     overflow: visible;
     display: block;
+    filter: drop-shadow(0 3px 7px rgba(139, 115, 85, 0.26));
 }
 
 .necklace-cord-path {
@@ -418,12 +480,14 @@
 }
 
 .necklace-charms {
-    width: 88%;
+    position: relative;
+    z-index: 3;
+    width: 84%;
     display: flex;
     justify-content: space-around;
     align-items: flex-start;
-    min-height: 65px;
-    margin-top: -4px;
+    min-height: 68px;
+    margin-top: -17px;
     flex-wrap: wrap;
     gap: 4px;
 }
@@ -449,28 +513,82 @@
     75%       { transform: rotate(calc(var(--ch-swing-angle, 4deg) * -1)); }
 }
 
+/* Golden ribbon slider clasp + shimmering spun-gold hanging thread + pendant bail */
+.charm-clasp {
+    width: 6.5px;
+    height: 9px;
+    border-radius: 3.5px;
+    background: linear-gradient(180deg, #fffef5 0%, #f6df9e 35%, #cfa44e 72%, #9a7228 100%);
+    border: 0.9px solid rgba(255, 250, 228, 0.95);
+    box-shadow:
+        0 0 7px rgba(255, 232, 162, 0.88),
+        0 1.5px 3px rgba(88, 60, 18, 0.42);
+    flex-shrink: 0;
+    z-index: 2;
+}
+
 .charm-thread {
-    width: 1px;
+    position: relative;
+    width: 2px;
     height: var(--ch-thread-h, 18px);
-    background: linear-gradient(to bottom, rgba(201, 169, 110, 0.65), rgba(201, 169, 110, 0.25));
+    margin-top: -1px;
+    border-radius: 1px;
+    background: linear-gradient(
+        180deg,
+        #cfa652 0%,
+        #fffdf0 28%,
+        #e5c274 52%,
+        #b88e3e 78%,
+        #fff7d6 100%
+    );
+    background-size: 100% 240%;
+    animation: charm-thread-glint 3.4s ease-in-out var(--ch-glint-delay, 0s) infinite;
+    filter: drop-shadow(0 0 3px rgba(245, 214, 138, 0.62));
+}
+
+@keyframes charm-thread-glint {
+    0%, 100% {
+        background-position: 0% 0%;
+        filter: drop-shadow(0 0 2.5px rgba(245, 214, 138, 0.45));
+    }
+    50% {
+        background-position: 0% 100%;
+        filter: drop-shadow(0 0 5px rgba(255, 238, 178, 0.88));
+    }
 }
 
 .charm-icon {
     position: relative;
     width: 30px;
     height: 30px;
+    margin-top: 2px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1.5px solid rgba(201, 169, 110, 0.5);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1.5px solid rgba(208, 172, 102, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.95rem;
     line-height: 1;
     box-shadow:
-        0 3px 10px rgba(201, 169, 110, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        0 3px 10px rgba(201, 169, 110, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.charm-icon::before {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 5px;
+    border-radius: 50%;
+    border: 1.4px solid #d8b262;
+    background: radial-gradient(circle at 40% 35%, #fffef5, #ebd08e);
+    box-shadow: 0 0 4px rgba(255, 232, 164, 0.7);
+    pointer-events: none;
 }
 
 .charm-icon:hover {
@@ -490,6 +608,8 @@
 .charm-svg--ring    { width: 22px; height: 22px; }
 .charm-svg--vip     { width: 26px; height: 26px; }
 .charm-svg--pumpkin { width: 26px; height: 26px; }
+.charm-svg--poinsettia { width: 25px; height: 25px; }
+.charm-svg--star { width: 26px; height: 26px; filter: drop-shadow(0 0 4px rgba(242, 201, 114, 0.45)); }
 .charm-svg--spidey  { width: 26px; height: 26px; }
 
 .charm-label {
@@ -519,8 +639,11 @@
     .charm-svg--cat  { width: 20px; height: 20px; }
     .charm-svg--ring { width: 18px; height: 18px; }
     .charm-svg--vip  { width: 21px; height: 21px; }
+    .charm-svg--star { width: 21px; height: 21px; }
     .charm-svg--spidey { width: 21px; height: 21px; }
     .charm-label { display: none; }
     .necklace-container { margin-bottom: 10px; }
-    .necklace-charms { min-height: 50px; gap: 2px; }
+    .necklace-cord-svg { height: 30px; width: 92%; }
+    .necklace-charms { min-height: 52px; gap: 2px; margin-top: -14px; }
+    .charm-clasp { width: 6.5px; height: 6.5px; }
 }

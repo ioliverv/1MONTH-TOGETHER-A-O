@@ -66,7 +66,7 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 56px 28px;
 }
 
 /* Thread linking unlocked cards, behind the grid */
@@ -80,18 +80,65 @@
 }
 
 .card-thread-path {
-    stroke-width: 4px;
+    stroke-width: 5.5px;
+    stroke-linejoin: round;
+    opacity: 0.92;
     stroke-linecap: round;
     filter: drop-shadow(0 1px 2px rgba(139, 115, 85, 0.28));
 }
 
 /* Highlight down the middle of the thread */
 .card-thread-sheen {
-    stroke: rgba(255, 255, 255, 0.6);
+    stroke: rgba(255, 255, 255, 0.72);
+    stroke-linejoin: round;
     stroke-width: 1px;
     stroke-linecap: round;
     fill: none;
     pointer-events: none;
+}
+
+.card-thread-flow {
+    stroke: rgba(255, 248, 224, 0.92);
+    stroke-width: 2.4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    pointer-events: none;
+    stroke-dasharray: 16 34;
+    animation: ribbon-flow 2.8s linear infinite;
+    filter: drop-shadow(0 0 3px rgba(255, 240, 195, 0.85));
+}
+
+@keyframes ribbon-flow {
+    from { stroke-dashoffset: 50; }
+    to   { stroke-dashoffset: 0; }
+}
+
+.card-thread-spark {
+    fill: #fffaf0;
+    filter: drop-shadow(0 0 4px rgba(255, 232, 168, 0.95));
+    pointer-events: none;
+}
+
+/* 2-layer SVG folded silk banner ribbon (back z:0, front cuffs/folds z:3) */
+.card-ribbon-svg {
+    position: absolute;
+    inset: -38px;
+    width: calc(100% + 76px);
+    height: calc(100% + 76px);
+    pointer-events: none;
+    overflow: visible;
+    display: block;
+}
+
+.card-ribbon-svg--back {
+    z-index: 0;
+    filter: drop-shadow(0 4px 7px rgba(95, 72, 48, 0.22));
+}
+
+.card-ribbon-svg--front {
+    z-index: 3;
+    filter: drop-shadow(0 3px 6px rgba(14, 8, 20, 0.34));
 }
 
 .month-card {
@@ -103,23 +150,89 @@
     justify-content: center;
     gap: 4px;
     padding: 22px 10px 16px;
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(201, 169, 110, 0.35);
-    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.54), rgba(245, 240, 235, 0.28));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(139, 115, 85, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+
     opacity: 0;
     animation: fadeInUp 0.9s ease forwards;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
                 box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
 }
 
+/* ─── Month 1: Champagne glass & kitten charm ─── */
+.month-card.month-card--first {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 62%),
+        radial-gradient(ellipse at 50% 100%, rgba(201, 169, 110, 0.16) 0%, transparent 65%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(245, 240, 235, 0.36));
+    border: 1.5px solid rgba(201, 169, 110, 0.72);
+    box-shadow:
+        0 8px 26px rgba(139, 115, 85, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    overflow: hidden;
+}
+
+.month-card--first .month-card-cat {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 96px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.month-card--first .month-card-mini-cat {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(139, 115, 85, 0.22));
+}
+
+.month-card--first .month-card-cat svg,
+.month-card--first .month-card-mini-cat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.month-card--first > :not(.month-card-cat):not(.month-card-mini-cat) {
+    position: relative;
+}
+
+.month-card.month-card--first.unlocked:hover {
+    border-color: var(--tan);
+    box-shadow:
+        0 12px 30px rgba(201, 169, 110, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
 /* ─── Month 2: Spiderman theme ─── */
 .month-card.month-card--spiderman {
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='white' stroke-width='0.6' fill='none' opacity='0.16'%3E%3Cline x1='50' y1='0' x2='50' y2='100'/%3E%3Cline x1='0' y1='50' x2='100' y2='50'/%3E%3Cline x1='6' y1='6' x2='94' y2='94'/%3E%3Cline x1='94' y1='6' x2='6' y2='94'/%3E%3Ccircle cx='50' cy='50' r='16'/%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3Ccircle cx='50' cy='50' r='48'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 35%),
         linear-gradient(150deg, #200f38 0%, #2a1440 45%, #14173a 100%);
-    background-size: cover, cover;
+    background-size: cover, cover, cover;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border: 1.5px solid #e6362f;
-    box-shadow: 0 0 14px rgba(230, 54, 47, 0.35), inset 0 0 0 1.5px rgba(58, 92, 230, 0.5);
+    box-shadow:
+        0 10px 24px rgba(15, 6, 28, 0.34),
+        0 0 16px rgba(230, 54, 47, 0.35),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1.5px rgba(58, 92, 230, 0.5);
     overflow: hidden;
 }
 
@@ -159,11 +272,18 @@
 /* ─── Month 3: moonlit flower and a special VIP date ─── */
 .month-card.month-card--vip {
     background:
-        radial-gradient(circle at 18% 20%, rgba(230, 248, 255, 0.4) 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 26%, rgba(113, 190, 236, 0.3) 0 1px, transparent 2px),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 35%),
+        radial-gradient(circle at 18% 20%, rgba(230, 248, 255, 0.42) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 26%, rgba(113, 190, 236, 0.32) 0 1px, transparent 2px),
         linear-gradient(145deg, #05101c 0%, #123853 52%, #07111b 100%);
     border: 1.5px solid #b9e8ff;
-    box-shadow: 0 0 16px rgba(117, 205, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 10px 24px rgba(4, 14, 26, 0.34),
+        0 0 16px rgba(117, 205, 255, 0.34),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+        inset 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.46),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     overflow: hidden;
 }
 
@@ -212,11 +332,18 @@
 /* ─── Month 4: Modern Halloween ─── */
 .month-card.month-card--halloween {
     background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 30%, transparent 35%),
         radial-gradient(circle at 20% 85%, rgba(255, 122, 0, 0.4) 0%, transparent 60%),
         radial-gradient(circle at 85% 15%, rgba(138, 43, 226, 0.35) 0%, transparent 60%),
         linear-gradient(145deg, #35154d 0%, #14081c 48%, #361122 100%);
     border: 1.5px solid #ff7a00;
-    box-shadow: 0 0 16px rgba(255, 122, 0, 0.45), inset 0 0 0 1px rgba(255, 153, 0, 0.25);
+    box-shadow:
+        0 10px 24px rgba(20, 6, 28, 0.36),
+        0 0 16px rgba(255, 122, 0, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        inset 1px 0 0 rgba(255, 255, 255, 0.2),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 153, 0, 0.25);
 }
 
 .month-card.month-card--halloween::after {
@@ -276,10 +403,18 @@
 
 /* Month 5: Día de Muertos and a warm sunset over the sea. */
 .month-card.month-card--muertos {
-    background: radial-gradient(ellipse at 50% 75%, #5b233755, transparent 65%),
+    background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 30%, transparent 35%),
+        radial-gradient(ellipse at 50% 75%, #5b233755, transparent 65%),
         linear-gradient(165deg, #09070d 0%, #17101b 55%, #23111c 100%);
     border: 1.5px solid #ffd480;
-    box-shadow: 0 0 16px rgba(244, 164, 59, 0.35), inset 0 0 0 1px rgba(255, 212, 128, 0.18);
+    box-shadow:
+        0 10px 24px rgba(10, 6, 14, 0.38),
+        0 0 16px rgba(244, 164, 59, 0.35),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+        inset 1px 0 0 rgba(255, 255, 255, 0.2),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 212, 128, 0.18);
     overflow: hidden;
 }
 .month-card--muertos .month-card-skull {
@@ -305,6 +440,84 @@
     box-shadow: 0 0 24px rgba(255, 174, 82, 0.55);
 }
 
+/* Month 6: Christmas midnight aurora, champagne gold & poinsettia warmth */
+.month-card.month-card--christmas {
+    background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 35%),
+        radial-gradient(circle at 18% 22%, rgba(255, 240, 196, 0.36) 0 1.4px, transparent 2.2px),
+        radial-gradient(circle at 82% 76%, rgba(164, 232, 255, 0.34) 0 1.3px, transparent 2px),
+        radial-gradient(circle at 26% 80%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.8px),
+        radial-gradient(ellipse at 50% 88%, rgba(214, 40, 57, 0.28) 0%, transparent 62%),
+        radial-gradient(ellipse at 50% 10%, rgba(114, 212, 255, 0.2) 0%, transparent 62%),
+        linear-gradient(155deg, #071329 0%, #0d2247 52%, #131b36 100%);
+    border: 1.5px solid #dec084;
+    box-shadow:
+        0 10px 24px rgba(6, 14, 32, 0.38),
+        0 0 18px rgba(222, 192, 132, 0.34),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 232, 168, 0.18);
+    overflow: hidden;
+}
+
+.month-card--christmas .month-card-christmas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    opacity: 0.22;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba(154, 228, 255, 0.45));
+}
+
+.month-card--christmas .month-card-mini-christmas {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px rgba(255, 226, 148, 0.7));
+}
+
+.month-card--christmas .month-card-christmas svg,
+.month-card--christmas .month-card-mini-christmas svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.month-card--christmas > :not(.month-card-christmas):not(.month-card-mini-christmas) {
+    position: relative;
+}
+
+.month-card.month-card--christmas .month-card-number,
+.month-card.month-card--christmas .icon-envelope {
+    color: #fff2ce;
+    text-shadow: 0 0 10px rgba(242, 210, 138, 0.55);
+}
+
+.month-card.month-card--christmas .month-card-label,
+.month-card.month-card--christmas .month-card-hint {
+    color: #d6ecff;
+}
+
+.month-card.month-card--christmas .icon-envelope .icon-heart {
+    color: #ffffff;
+    filter: drop-shadow(0 0 6px rgba(186, 240, 255, 0.72));
+}
+
+.month-card.month-card--christmas.unlocked:hover {
+    border-color: #ffe8ad;
+    box-shadow:
+        0 0 24px rgba(242, 210, 138, 0.52),
+        0 0 16px rgba(120, 224, 255, 0.25),
+        inset 0 0 0 1px rgba(255, 240, 192, 0.26);
+}
+
 .month-card.unlocked {
     cursor: pointer;
     border-color: rgba(201, 169, 110, 0.6);
@@ -320,7 +533,9 @@
 .month-card.locked {
     cursor: not-allowed;
     filter: grayscale(0.4);
-    background: rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(245, 240, 235, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: 0 6px 20px rgba(139, 115, 85, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.58);
 }
 
 .month-card.locked .month-card-number,

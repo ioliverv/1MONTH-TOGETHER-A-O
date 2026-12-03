@@ -27,17 +27,15 @@
     width: 100%;
     max-width: 500px;
     background:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E") repeat,
-        linear-gradient(135deg, var(--cream) 0%, var(--cream-warm) 100%);
-    background-size: 256px 256px, cover;
-    border: 1px solid rgba(201, 169, 110, 0.3);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.66), rgba(245, 240, 235, 0.36));
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 20px;
     padding: 45px 35px;
     box-shadow:
-        0 15px 50px rgba(139, 115, 85, 0.1),
-        0 0 20px rgba(201, 169, 110, 0.06),
-        inset 0 0 60px rgba(201, 169, 110, 0.04),
-        inset 2px 2px 10px rgba(139, 115, 85, 0.03),
-        inset -2px -2px 10px rgba(255, 255, 255, 0.4);
+        0 14px 40px rgba(139, 115, 85, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     opacity: 0;
     transform: translateY(30px) scale(0.95);
     transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
@@ -51,7 +49,8 @@
     content: '';
     position: absolute;
     top: 12px; left: 12px; right: 12px; bottom: 12px;
-    border: 1px solid rgba(201, 169, 110, 0.15);
+    border: 1px solid rgba(201, 169, 110, 0.22);
+    border-radius: 13px;
     pointer-events: none;
 }
 
@@ -158,9 +157,12 @@
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--tan-dark);
-    border: 1px solid rgba(201, 169, 110, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 50px;
-    background: rgba(201, 169, 110, 0.07);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(245, 240, 235, 0.26));
+    box-shadow: 0 6px 20px rgba(139, 115, 85, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     opacity: 0;
     animation: tap-pulse 2.5s ease-in-out infinite;
     animation-delay: 1s;
@@ -173,9 +175,18 @@
 
 /* ─── Countdown while reading ─── */
 .letter-countdown {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px clamp(10px, 2vw, 18px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.48), rgba(245, 240, 235, 0.24));
+    box-shadow: 0 8px 26px rgba(139, 115, 85, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     margin-top: 25px;
     gap: 8px;
-    opacity: 0.85;
+    opacity: 0.92;
     pointer-events: none;
 }
 
